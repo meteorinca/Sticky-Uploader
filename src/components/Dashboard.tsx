@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import type { DropResult } from '@hello-pangea/dnd';
 import { UploadSticky } from './UploadSticky';
 import { StickyNote } from './StickyNote';
 import { NewStickyPage } from './NewStickyPage';
 import { StickyViewer } from './StickyViewer';
+import { StickyListView } from './StickyListView';
 import { Sticky } from '../types';
 import { useUser } from '../contexts/UserContext';
 import { DashboardLayout } from './layouts/DashboardLayout';
@@ -16,6 +17,9 @@ export const Dashboard: React.FC = () => {
   const [selectedSticky, setSelectedSticky] = useState<Sticky | null>(null);
   const { user } = useUser();
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 640);
+  const [viewMode, setViewMode] = useState<'canvas' | 'list'>('canvas');
+  const canvasScroll = useRef(0);
+  const listScroll = useRef(0);
 
   useEffect(() => {
     const handleResize = () => {
@@ -70,67 +74,98 @@ export const Dashboard: React.FC = () => {
     setStickies(items);
   };
 
+  const toggleView = () => {
+    if (viewMode === 'canvas') {
+      canvasScroll.current = window.scrollY;
+      setViewMode('list');
+      requestAnimationFrame(() => window.scrollTo(0, listScroll.current));
+    } else {
+      listScroll.current = window.scrollY;
+      setViewMode('canvas');
+      requestAnimationFrame(() => window.scrollTo(0, canvasScroll.current));
+    }
+  };
+
   return (
     <DashboardLayout>
       <div className="pt-8">
-        {isMobile ? (
-          <div className="grid grid-cols-1 gap-4 px-4">
-            <div className="w-full">
-              <div onClick={() => setShowNewSticky(true)}>
-                <UploadSticky />
-              </div>
-            </div>
-            {stickies.map((sticky) => (
-              <div key={sticky.id} className="w-full">
-                <StickyNote
-                  sticky={sticky}
-                  onClick={() => handleStickyClick(sticky)}
-                  showVotes={false}
-                />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <DragDropContext onDragEnd={handleDragEnd}>
-            <Droppable droppableId="sticky-board" direction="horizontal">
-              {(provided) => (
-                <div
-                  ref={provided.innerRef}
-                  {...provided.droppableProps}
-                  className="flex flex-wrap gap-4"
-                  style={{ minHeight: '100px' }}
-                >
-                  <div className="w-[300px] m-2">
-                    <div onClick={() => setShowNewSticky(true)}>
-                      <UploadSticky />
-                    </div>
-                  </div>
-                  {stickies.map((sticky, index) => (
-                    <Draggable key={sticky.id} draggableId={sticky.id} index={index}>
-                      {(provided, snapshot) => (
-                        <div
-                          ref={provided.innerRef}
-                          {...provided.draggableProps}
-                          {...provided.dragHandleProps}
-                          className={`w-[300px] m-2 transition-all duration-200 ${
-                            snapshot.isDragging ? 'scale-105 rotate-2 z-50' : ''
-                          }`}
-                        >
-                          <StickyNote
-                            sticky={sticky}
-                            onClick={() => handleStickyClick(sticky)}
-                            showVotes={false}
-                          />
-                        </div>
-                      )}
-                    </Draggable>
-                  ))}
-                  {provided.placeholder}
+        <div className="flex justify-end px-4 mb-4">
+          <button
+            onClick={toggleView}
+            aria-label="Toggle canvas or list view"
+            className="px-6 py-3 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+          >
+            Canvas ↔ List
+          </button>
+        </div>
+        <div className={viewMode === 'canvas' ? '' : 'hidden'}>
+          {isMobile ? (
+            <div className="grid grid-cols-1 gap-4 px-4">
+              <div className="w-full">
+                <div onClick={() => setShowNewSticky(true)}>
+                  <UploadSticky />
                 </div>
-              )}
-            </Droppable>
-          </DragDropContext>
-        )}
+              </div>
+              {stickies.map((sticky) => (
+                <div key={sticky.id} className="w-full">
+                  <StickyNote
+                    sticky={sticky}
+                    onClick={() => handleStickyClick(sticky)}
+                    showVotes={false}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <DragDropContext onDragEnd={handleDragEnd}>
+              <Droppable droppableId="sticky-board" direction="horizontal">
+                {(provided) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                    className="flex flex-wrap gap-4"
+                    style={{ minHeight: '100px' }}
+                  >
+                    <div className="w-[300px] m-2">
+                      <div onClick={() => setShowNewSticky(true)}>
+                        <UploadSticky />
+                      </div>
+                    </div>
+                    {stickies.map((sticky, index) => (
+                      <Draggable key={sticky.id} draggableId={sticky.id} index={index}>
+                        {(provided, snapshot) => (
+                          <div
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                            className={`w-[300px] m-2 transition-all duration-200 ${
+                              snapshot.isDragging ? 'scale-105 rotate-2 z-50' : ''
+                            }`}
+                          >
+                            <StickyNote
+                              sticky={sticky}
+                              onClick={() => handleStickyClick(sticky)}
+                              showVotes={false}
+                            />
+                          </div>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                  </div>
+                )}
+              </Droppable>
+            </DragDropContext>
+          )}
+        </div>
+        <div className={viewMode === 'list' ? '' : 'hidden'}>
+          <div className="px-4 mb-4" onClick={() => setShowNewSticky(true)}>
+            <UploadSticky />
+          </div>
+          <div className="px-4">
+            <StickyListView stickies={stickies} onStickyClick={handleStickyClick} />
+          </div>
+        </div>
       </div>
 
       {showNewSticky && (
