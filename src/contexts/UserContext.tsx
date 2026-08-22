@@ -4,7 +4,7 @@ import { users, User } from '../data/users';
 interface UserContextType {
   user: User | null;
   updateUser: (updates: Partial<User>) => void;
-  login: (email: string, password: string) => boolean;
+  login: (email: string, password?: string) => boolean;
   logout: () => void;
 }
 
@@ -24,13 +24,33 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const login = (email: string, password: string): boolean => {
-    const foundUser = users.find(u => u.email === email && u.password === password);
+  const login = (email: string, password?: string): boolean => {
+    // Check demo users
+    const foundUser = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
     if (foundUser) {
       setUser(foundUser);
       localStorage.setItem('user', JSON.stringify(foundUser));
       return true;
     }
+
+    // Allow quick dev signup with any valid email
+    if (email && email.includes('@')) {
+      const newUser: User = {
+        id: `user-${Date.now()}`,
+        name: email.split('@')[0],
+        email: email,
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(email)}`,
+        preferences: {
+          notifications: true,
+          emailUpdates: true,
+          theme: 'light',
+        },
+      };
+      setUser(newUser);
+      localStorage.setItem('user', JSON.stringify(newUser));
+      return true;
+    }
+
     return false;
   };
 

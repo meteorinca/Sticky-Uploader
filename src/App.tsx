@@ -11,7 +11,6 @@ import { TermsPage } from './components/pages/TermsPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { UserProvider, useUser } from './contexts/UserContext';
-import { CustomCursor } from './components/CustomCursor';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user } = useUser();
@@ -41,7 +40,6 @@ function AppContent() {
           }
         />
       </Routes>
-      <CustomCursor />
     </BrowserRouter>
   );
 }

@@ -9,8 +9,8 @@ interface StickyListViewProps {
 
 export const StickyListView: React.FC<StickyListViewProps> = ({ stickies, onStickyClick }) => {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4">
-      {stickies.map(sticky => (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      {stickies.map((sticky) => (
         <StickyThumbnail key={sticky.id} sticky={sticky} onClick={() => onStickyClick(sticky)} />
       ))}
     </div>

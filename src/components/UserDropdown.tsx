@@ -1,21 +1,24 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { LogOut, Settings, User as UserIcon, HelpCircle, Bell } from 'lucide-react';
+import { LogOut, Settings, User as UserIcon, HelpCircle, Download } from 'lucide-react';
 import { useUser } from '../contexts/UserContext';
 import { UserProfile } from './UserProfile';
 import { UserSettings } from './UserSettings';
 import { UserHelp } from './UserHelp';
+import { ExportImportModal } from './ExportImportModal';
 import { useNavigate } from 'react-router-dom';
 
 interface UserDropdownProps {
   onLogout: () => void;
+  onOpenExportImport?: () => void;
 }
 
-export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
+export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout, onOpenExportImport }) => {
   const { user } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  const [showExportModal, setShowExportModal] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -40,6 +43,18 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
       },
     },
     {
+      icon: Download,
+      label: 'Data Backup & Export',
+      onClick: () => {
+        if (onOpenExportImport) {
+          onOpenExportImport();
+        } else {
+          setShowExportModal(true);
+        }
+        setIsOpen(false);
+      },
+    },
+    {
       icon: Settings,
       label: 'Settings',
       onClick: () => {
@@ -49,7 +64,7 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
     },
     {
       icon: HelpCircle,
-      label: 'Help',
+      label: 'Help & Docs',
       onClick: () => {
         setShowHelp(true);
         setIsOpen(false);
@@ -60,7 +75,7 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
       label: 'Sign out',
       onClick: () => {
         onLogout();
-        navigate('/'); // Ensure navigation to landing page
+        navigate('/');
       },
       className: 'text-red-600 dark:text-red-400',
     },
@@ -71,7 +86,7 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ring-2 ring-yellow-500/30 hover:ring-yellow-500"
           aria-label="User menu"
         >
           <img
@@ -82,22 +97,22 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
         </button>
 
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
-            <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <p className="font-medium text-gray-900 dark:text-gray-100">{user?.name}</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">{user?.email}</p>
+          <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 py-1.5 z-50 overflow-hidden">
+            <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/30">
+              <p className="font-bold text-gray-900 dark:text-gray-100">{user?.name}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user?.email}</p>
             </div>
-            
+
             {menuItems.map((item, index) => (
               <button
                 key={index}
                 onClick={item.onClick}
-                className={`w-full px-4 py-2 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 ${
+                className={`w-full px-4 py-2.5 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2.5 transition-colors ${
                   item.className || 'text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <item.icon className="w-4 h-4" />
-                {item.label}
+                <span>{item.label}</span>
               </button>
             ))}
           </div>
@@ -118,6 +133,9 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout }) => {
         <div className="fixed inset-0 z-[100] flex items-center justify-center">
           <UserHelp onClose={() => setShowHelp(false)} />
         </div>
+      )}
+      {showExportModal && (
+        <ExportImportModal onClose={() => setShowExportModal(false)} />
       )}
     </>
   );

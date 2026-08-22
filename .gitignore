@@ -7,6 +7,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
@@ -23,5 +24,20 @@ dist-ssr
 *.sln
 *.sw?
 
+# Environment, Secrets, and Credentials
 .env
 .env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.credentials.json
+firebase-service-account*.json
+credentials.json
+secrets/
+*.pem
+*.key
+
+# Local backups and temporary data
+backups/
+temp/
+*.backup.json
