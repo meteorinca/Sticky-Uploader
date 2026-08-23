@@ -18,14 +18,14 @@ export const StickyThumbnail: React.FC<StickyThumbnailProps> = ({ sticky, onClic
   return (
     <button
       onClick={onClick}
-      className="group relative w-full h-32 bg-white/70 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 rounded-2xl overflow-hidden flex flex-col p-3 border border-gray-200 dark:border-gray-700 hover:border-yellow-500 shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-yellow-500 text-left"
+      className="group relative w-full h-32 bg-white/80 dark:bg-zinc-900/80 hover:bg-white dark:hover:bg-zinc-900 rounded-2xl overflow-hidden flex flex-col p-3 border border-slate-200 dark:border-zinc-800 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/20 text-left"
       aria-label={`Open sticky: ${activeArticle.versionName}`}
     >
       <div className="flex justify-between items-center w-full mb-1.5">
-        <span className="text-[10px] font-bold px-2 py-0.5 bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 rounded-full truncate max-w-[80px]">
+        <span className="text-[10px] font-bold px-2 py-0.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 rounded-md truncate max-w-[80px]">
           {activeArticle.versionName}
         </span>
-        <span className="text-[10px] text-gray-400">
+        <span className="text-[10px] text-slate-400 dark:text-zinc-500">
           {new Date(sticky.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
         </span>
       </div>

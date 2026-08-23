@@ -181,32 +181,32 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-3xl shadow-2xl border border-yellow-500/20 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-zinc-800 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-gradient-to-r from-yellow-500/10 via-pink-500/10 to-transparent">
+        <div className="p-6 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50/70 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-yellow-500 text-white rounded-xl shadow-md">
+            <div className="p-2.5 bg-indigo-600 text-white rounded-xl shadow-sm">
               <FileJson className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                Data Center & Backup
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-zinc-100">
+                Data Backup & Restore
               </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-slate-500 dark:text-zinc-400">
                 Export and import all stickies, versioned articles, and image payloads
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            className="p-2 text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-gray-200 dark:border-gray-700 px-6 bg-gray-50/50 dark:bg-gray-800/50">
+        <div className="flex border-b border-slate-200 dark:border-zinc-800 px-6 bg-slate-50/50 dark:bg-zinc-900/50">
           <button
             onClick={() => {
               setActiveTab('export');
@@ -214,8 +214,8 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
             }}
             className={`py-3 px-6 font-semibold text-sm border-b-2 flex items-center gap-2 transition-all ${
               activeTab === 'export'
-                ? 'border-yellow-500 text-yellow-600 dark:text-yellow-400 bg-white dark:bg-gray-800'
-                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-zinc-900'
+                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
             }`}
           >
             <Download className="w-4 h-4" />
@@ -228,8 +228,8 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
             }}
             className={`py-3 px-6 font-semibold text-sm border-b-2 flex items-center gap-2 transition-all ${
               activeTab === 'import'
-                ? 'border-yellow-500 text-yellow-600 dark:text-yellow-400 bg-white dark:bg-gray-800'
-                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-zinc-900'
+                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'
             }`}
           >
             <Upload className="w-4 h-4" />
@@ -244,8 +244,8 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
             <div
               className={`p-4 rounded-2xl flex items-start gap-3 border ${
                 importStatus.type === 'success'
-                  ? 'bg-green-500/10 border-green-500/30 text-green-700 dark:text-green-300'
-                  : 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300'
+                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
               }`}
             >
               {importStatus.type === 'success' ? (
@@ -269,7 +269,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
             <div className="space-y-6">
               {/* Scope selection */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-slate-700 dark:text-zinc-300 mb-2">
                   Select Export Scope
                 </label>
                 <div className="grid grid-cols-2 gap-4">
@@ -278,12 +278,12 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
                     onClick={() => setExportScope('user')}
                     className={`p-4 rounded-2xl border-2 text-left transition-all ${
                       exportScope === 'user'
-                        ? 'border-yellow-500 bg-yellow-500/10 dark:bg-yellow-500/15'
-                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                        ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30'
+                        : 'border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600'
                     }`}
                   >
-                    <p className="font-bold text-gray-900 dark:text-gray-100">My Stickies</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="font-bold text-slate-900 dark:text-zinc-100">My Stickies</p>
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                       Export notes created in your personal workspace ({userStickies[currentUserId]?.length || 0} items)
                     </p>
                   </button>
@@ -293,12 +293,12 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
                     onClick={() => setExportScope('all')}
                     className={`p-4 rounded-2xl border-2 text-left transition-all ${
                       exportScope === 'all'
-                        ? 'border-yellow-500 bg-yellow-500/10 dark:bg-yellow-500/15'
-                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                        ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30'
+                        : 'border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600'
                     }`}
                   >
-                    <p className="font-bold text-gray-900 dark:text-gray-100">All Stickies</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="font-bold text-slate-900 dark:text-zinc-100">All Stickies</p>
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                       Full repository backup including community and user boards
                     </p>
                   </button>
@@ -306,33 +306,33 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
               </div>
 
               {/* Live Payload Summary Stats */}
-              <div className="bg-gray-50 dark:bg-gray-900/60 rounded-2xl p-5 border border-gray-200 dark:border-gray-700">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+              <div className="bg-slate-50 dark:bg-zinc-800/60 rounded-2xl p-5 border border-slate-200 dark:border-zinc-700">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-4">
                   Export Package Summary
                 </h4>
                 <div className="grid grid-cols-3 gap-4 text-center">
-                  <div className="p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-                    <Layers className="w-5 h-5 mx-auto text-yellow-500 mb-1" />
-                    <p className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                  <div className="p-3 bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-700">
+                    <Layers className="w-5 h-5 mx-auto text-indigo-600 dark:text-indigo-400 mb-1" />
+                    <p className="text-xl font-bold text-slate-900 dark:text-zinc-100">
                       {stickiesToExport.length}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Stickies</p>
+                    <p className="text-xs text-slate-500 dark:text-zinc-400">Stickies</p>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-                    <FileText className="w-5 h-5 mx-auto text-pink-500 mb-1" />
-                    <p className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                  <div className="p-3 bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-700">
+                    <FileText className="w-5 h-5 mx-auto text-sky-500 mb-1" />
+                    <p className="text-xl font-bold text-slate-900 dark:text-zinc-100">
                       {totalArticles}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Article Versions</p>
+                    <p className="text-xs text-slate-500 dark:text-zinc-400">Article Versions</p>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-                    <ImageIcon className="w-5 h-5 mx-auto text-blue-500 mb-1" />
-                    <p className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                  <div className="p-3 bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-700">
+                    <ImageIcon className="w-5 h-5 mx-auto text-violet-500 mb-1" />
+                    <p className="text-xl font-bold text-slate-900 dark:text-zinc-100">
                       {totalImages}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Image Payloads</p>
+                    <p className="text-xs text-slate-500 dark:text-zinc-400">Image Payloads</p>
                   </div>
                 </div>
               </div>
@@ -341,7 +341,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
               <div className="flex gap-4">
                 <button
                   onClick={handleDownloadExport}
-                  className="flex-1 py-3.5 px-6 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white rounded-2xl font-bold shadow-lg shadow-yellow-500/20 hover:shadow-yellow-500/40 flex items-center justify-center gap-2 transition-all transform active:scale-95"
+                  className="flex-1 py-3.5 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-semibold shadow-sm flex items-center justify-center gap-2 transition-all transform active:scale-95"
                 >
                   <Download className="w-5 h-5" />
                   Download JSON Backup
@@ -349,11 +349,11 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
 
                 <button
                   onClick={handleCopyExport}
-                  className="py-3.5 px-6 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-2xl font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="py-3.5 px-6 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 rounded-2xl font-semibold flex items-center justify-center gap-2 transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-5 h-5 text-green-500" />
+                      <Check className="w-5 h-5 text-emerald-500" />
                       Copied!
                     </>
                   ) : (
@@ -380,16 +380,16 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
                     handleFileChange(e.dataTransfer.files[0]);
                   }
                 }}
-                className="border-2 border-dashed border-yellow-500/50 hover:border-yellow-500 bg-yellow-500/5 hover:bg-yellow-500/10 rounded-3xl p-8 text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-3"
+                className="border-2 border-dashed border-slate-300 dark:border-zinc-700 hover:border-indigo-500 bg-slate-50/50 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/20 rounded-3xl p-8 text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-3"
               >
-                <div className="p-4 bg-yellow-500/10 text-yellow-500 rounded-full">
+                <div className="p-4 bg-indigo-50 dark:bg-zinc-800 text-indigo-600 dark:text-indigo-400 rounded-full">
                   <Upload className="w-8 h-8" />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900 dark:text-gray-100 text-base">
+                  <p className="font-bold text-slate-900 dark:text-zinc-100 text-base">
                     {selectedFile ? selectedFile.name : 'Click to select or drag and drop backup file'}
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Accepts .json backup files containing multi-MB stickies, base64 images, and articles
                   </p>
                 </div>
@@ -408,42 +408,42 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
 
               {/* Inspection Preview */}
               {parsedPreview && (
-                <div className="bg-gray-50 dark:bg-gray-900/60 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 space-y-4">
+                <div className="bg-slate-50 dark:bg-zinc-800/60 rounded-2xl p-5 border border-slate-200 dark:border-zinc-700 space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                       Backup File Validated
                     </span>
-                    <span className="text-xs px-2.5 py-1 bg-green-500/10 text-green-600 dark:text-green-400 rounded-full font-medium">
+                    <span className="text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full font-medium">
                       Schema v{parsedPreview.appVersion}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-3 text-center">
-                    <div className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700">
-                      <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                    <div className="p-3 bg-white dark:bg-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-700">
+                      <p className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                         {parsedPreview.stickiesCount}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">Stickies to Import</p>
+                      <p className="text-xs text-slate-500 dark:text-zinc-400">Stickies to Import</p>
                     </div>
 
-                    <div className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700">
-                      <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                    <div className="p-3 bg-white dark:bg-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-700">
+                      <p className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                         {parsedPreview.articlesCount}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">Articles Found</p>
+                      <p className="text-xs text-slate-500 dark:text-zinc-400">Articles Found</p>
                     </div>
 
-                    <div className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700">
-                      <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                    <div className="p-3 bg-white dark:bg-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-700">
+                      <p className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                         {parsedPreview.hasImages ? 'Yes' : 'None'}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">Images Included</p>
+                      <p className="text-xs text-slate-500 dark:text-zinc-400">Images Included</p>
                     </div>
                   </div>
 
                   {/* Mode Selector */}
                   <div className="pt-2">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-2">
                       Import Strategy
                     </label>
                     <div className="grid grid-cols-2 gap-3">
@@ -452,12 +452,12 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
                         onClick={() => setImportMode('merge')}
                         className={`p-3 rounded-xl border-2 text-left transition-all ${
                           importMode === 'merge'
-                            ? 'border-yellow-500 bg-yellow-500/10'
-                            : 'border-gray-200 dark:border-gray-700'
+                            ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30'
+                            : 'border-slate-200 dark:border-zinc-700'
                         }`}
                       >
-                        <p className="font-bold text-sm text-gray-900 dark:text-gray-100">Merge & Combine</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="font-bold text-sm text-slate-900 dark:text-zinc-100">Merge & Combine</p>
+                        <p className="text-xs text-slate-500 dark:text-zinc-400">
                           Keep existing stickies and add new imported items
                         </p>
                       </button>
@@ -467,12 +467,12 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
                         onClick={() => setImportMode('replace')}
                         className={`p-3 rounded-xl border-2 text-left transition-all ${
                           importMode === 'replace'
-                            ? 'border-red-500 bg-red-500/10'
-                            : 'border-gray-200 dark:border-gray-700'
+                            ? 'border-rose-600 bg-rose-50/50 dark:bg-rose-950/30'
+                            : 'border-slate-200 dark:border-zinc-700'
                         }`}
                       >
-                        <p className="font-bold text-sm text-red-600 dark:text-red-400">Replace Workspace</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="font-bold text-sm text-rose-600 dark:text-rose-400">Replace Workspace</p>
+                        <p className="text-xs text-slate-500 dark:text-zinc-400">
                           Clean slate: overwrite board with backup
                         </p>
                       </button>
@@ -482,7 +482,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
                   <button
                     onClick={handleExecuteImport}
                     disabled={isProcessing}
-                    className="w-full py-3.5 bg-yellow-500 hover:bg-yellow-600 disabled:opacity-50 text-white font-bold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2"
                   >
                     {isProcessing ? (
                       <>

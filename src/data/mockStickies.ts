@@ -1,4 +1,5 @@
 import { Sticky } from '../types';
+import { generateAvatar, generateSampleIllustration } from '../utils/avatar';
 
 // Helper function to create ISO dates relative to now
 const daysAgoIso = (days: number) =>
@@ -8,7 +9,7 @@ const daysAgoIso = (days: number) =>
 export const publicStickies: Sticky[] = [
   {
     id: 'pub1',
-    imageUrl: 'https://picsum.photos/seed/sticky1/600/400',
+    imageUrl: generateSampleIllustration('JavaScript Array Tips', 'GeminiV2 Optimization'),
     color: 'yellow',
     createdAt: daysAgoIso(2),
     votes: 42,
@@ -17,7 +18,7 @@ export const publicStickies: Sticky[] = [
     author: {
       id: '1',
       name: 'Tony',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=tony',
+      avatar: generateAvatar('Tony'),
     },
     articles: [
       {
@@ -77,7 +78,7 @@ A simple array creation helper.`,
   },
   {
     id: 'pub2',
-    imageUrl: 'https://picsum.photos/seed/sticky2/600/400',
+    imageUrl: generateSampleIllustration('React Architecture', 'MoeV5 Edition'),
     color: 'pink',
     createdAt: daysAgoIso(1),
     votes: 28,
@@ -86,7 +87,7 @@ A simple array creation helper.`,
     author: {
       id: '2',
       name: 'Moe',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=moe',
+      avatar: generateAvatar('Moe'),
     },
     articles: [
       {
@@ -124,7 +125,7 @@ const MemoizedSticky = React.memo(StickyCard, (prev, next) => {
   },
   {
     id: 'pub3',
-    imageUrl: 'https://picsum.photos/seed/sticky3/600/400',
+    imageUrl: generateSampleIllustration('Git Workflow', 'Team Cheatsheet'),
     color: 'blue',
     createdAt: daysAgoIso(3),
     votes: 35,
@@ -133,7 +134,7 @@ const MemoizedSticky = React.memo(StickyCard, (prev, next) => {
     author: {
       id: '3',
       name: 'Admin',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin',
+      avatar: generateAvatar('Admin'),
     },
     articles: [
       {
@@ -173,7 +174,7 @@ git worktree add ../feature-branch feature/export-import
   },
   {
     id: 'pub4',
-    imageUrl: 'https://picsum.photos/seed/sticky4/600/400',
+    imageUrl: generateSampleIllustration('CSS Grid & Layouts', 'Modern Subgrid'),
     color: 'green',
     createdAt: daysAgoIso(4),
     votes: 21,
@@ -182,7 +183,7 @@ git worktree add ../feature-branch feature/export-import
     author: {
       id: '1',
       name: 'Tony',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=tony',
+      avatar: generateAvatar('Tony'),
     },
     articles: [
       {
@@ -213,7 +214,7 @@ export const userStickies: Record<string, Sticky[]> = {
   '1': [
     {
       id: 'tony1',
-      imageUrl: 'https://picsum.photos/seed/tony1/600/400',
+      imageUrl: generateSampleIllustration('Project Roadmap', 'Architecture Overview'),
       color: 'yellow',
       createdAt: daysAgoIso(1),
       votes: 0,
@@ -221,13 +222,13 @@ export const userStickies: Record<string, Sticky[]> = {
       author: {
         id: '1',
         name: 'Tony',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=tony',
+        avatar: generateAvatar('Tony'),
       },
       articles: [
         {
           id: 'art-tony-proj-gemini',
           versionName: 'GeminiV2',
-          content: `# Project Roadmap: Sticky Uploader 5000 (GeminiV2)
+          content: `# Project Roadmap: Sticky Uploader (GeminiV2)
 
 - [x] IndexedDB High-Capacity Storage Engine
 - [x] Multi-Article Versioning with Dropdown Switcher
@@ -254,7 +255,7 @@ Target delivery: Next release cycle! 🚀`,
     },
     {
       id: 'tony2',
-      imageUrl: 'https://picsum.photos/seed/tony2/600/400',
+      imageUrl: generateSampleIllustration('Meeting Notes', 'Architecture Review'),
       color: 'pink',
       createdAt: daysAgoIso(2),
       votes: 0,
@@ -262,7 +263,7 @@ Target delivery: Next release cycle! 🚀`,
       author: {
         id: '1',
         name: 'Tony',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=tony',
+        avatar: generateAvatar('Tony'),
       },
       articles: [
         {
@@ -284,7 +285,7 @@ Target delivery: Next release cycle! 🚀`,
   '2': [
     {
       id: 'moe1',
-      imageUrl: 'https://picsum.photos/seed/moe1/600/400',
+      imageUrl: generateSampleIllustration('Bug Fixes & Speed', 'MoeV5'),
       color: 'blue',
       createdAt: daysAgoIso(1),
       votes: 0,
@@ -292,7 +293,7 @@ Target delivery: Next release cycle! 🚀`,
       author: {
         id: '2',
         name: 'Moe',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=moe',
+        avatar: generateAvatar('Moe'),
       },
       articles: [
         {
@@ -320,7 +321,7 @@ Performance profile shows significant speedup with memoized markdown cards and d
     },
     {
       id: 'moe2',
-      imageUrl: 'https://picsum.photos/seed/moe2/600/400',
+      imageUrl: generateSampleIllustration('High-Performance Web', 'Resources'),
       color: 'green',
       createdAt: daysAgoIso(3),
       votes: 0,
@@ -328,7 +329,7 @@ Performance profile shows significant speedup with memoized markdown cards and d
       author: {
         id: '2',
         name: 'Moe',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=moe',
+        avatar: generateAvatar('Moe'),
       },
       articles: [
         {
@@ -350,7 +351,7 @@ Performance profile shows significant speedup with memoized markdown cards and d
   '3': [
     {
       id: 'admin1',
-      imageUrl: 'https://picsum.photos/seed/admin1/600/400',
+      imageUrl: generateSampleIllustration('System Operations', 'Backup Policies'),
       color: 'yellow',
       createdAt: daysAgoIso(1),
       votes: 0,
@@ -358,7 +359,7 @@ Performance profile shows significant speedup with memoized markdown cards and d
       author: {
         id: '3',
         name: 'Admin',
-        avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin',
+        avatar: generateAvatar('Admin'),
       },
       articles: [
         {

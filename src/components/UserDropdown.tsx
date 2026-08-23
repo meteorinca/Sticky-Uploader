@@ -86,7 +86,7 @@ export const UserDropdown: React.FC<UserDropdownProps> = ({ onLogout, onOpenExpo
       <div className="relative" ref={dropdownRef}>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors ring-2 ring-yellow-500/30 hover:ring-yellow-500"
+          className="p-0.5 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 transition-all ring-2 ring-slate-200 hover:ring-indigo-500 dark:ring-zinc-700 dark:hover:ring-indigo-400"
           aria-label="User menu"
         >
           <img

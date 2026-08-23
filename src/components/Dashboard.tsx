@@ -21,6 +21,7 @@ import {
   Filter,
   Plus,
 } from 'lucide-react';
+import { generateAvatar } from '../utils/avatar';
 
 export const Dashboard: React.FC = () => {
   const { user } = useUser();
@@ -95,7 +96,7 @@ export const Dashboard: React.FC = () => {
       author: {
         id: user?.id || '1',
         name: user?.name || 'Anonymous',
-        avatar: user?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${Date.now()}`,
+        avatar: user?.avatar || generateAvatar(user?.name || 'Anonymous'),
       },
     });
     setShowNewSticky(false);
@@ -137,16 +138,16 @@ export const Dashboard: React.FC = () => {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Action & Filter Toolbar */}
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-3xl p-4 shadow-lg border border-yellow-500/20 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
           {/* Search bar */}
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 transform -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 transform -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search notes, GeminiV2/MoeV5 articles, tags..."
-              className="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-700/60 border border-gray-200 dark:border-gray-600 rounded-2xl text-sm focus:ring-2 focus:ring-yellow-500 dark:text-white"
+              placeholder="Search notes, articles, tags..."
+              className="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-zinc-800 border border-transparent focus:border-indigo-500 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 transition-all outline-none"
             />
           </div>
 
@@ -156,10 +157,10 @@ export const Dashboard: React.FC = () => {
               <button
                 key={cf.id}
                 onClick={() => setSelectedColor(cf.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                   selectedColor === cf.id
-                    ? 'bg-yellow-500 text-white shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                    ? 'bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-sm'
+                    : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:bg-slate-200/80 dark:hover:bg-zinc-700'
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full ${cf.dotClass}`} />
@@ -173,17 +174,17 @@ export const Dashboard: React.FC = () => {
             {/* Export / Import Button */}
             <button
               onClick={() => setShowExportImport(true)}
-              className="px-4 py-2 bg-gradient-to-r from-yellow-500/20 to-pink-500/20 hover:from-yellow-500/30 hover:to-pink-500/30 border border-yellow-500/40 text-yellow-800 dark:text-yellow-300 font-semibold rounded-2xl text-sm flex items-center gap-2 transition-all shadow-sm"
-              title="Export & Import Backup (Handles MBs of data)"
+              className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200/80 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-all"
+              title="Export & Import Backup"
             >
-              <Download className="w-4 h-4 text-yellow-600 dark:text-yellow-400" />
-              <span className="hidden sm:inline">Export / Import</span>
+              <Download className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
+              <span className="hidden sm:inline">Backup</span>
             </button>
 
             {/* View Mode Toggle */}
             <button
               onClick={toggleView}
-              className="p-2.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-2xl text-gray-700 dark:text-gray-200 transition-colors"
+              className="p-2 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 rounded-xl text-slate-600 dark:text-zinc-300 transition-colors"
               title={`Switch to ${viewMode === 'canvas' ? 'List' : 'Canvas'} view`}
             >
               {viewMode === 'canvas' ? (
@@ -196,7 +197,7 @@ export const Dashboard: React.FC = () => {
             {/* Add Sticky CTA */}
             <button
               onClick={() => setShowNewSticky(true)}
-              className="px-4 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white font-bold rounded-2xl text-sm flex items-center gap-1.5 shadow-lg shadow-yellow-500/20 transition-all transform active:scale-95"
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all transform active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>New Sticky</span>

@@ -5,7 +5,7 @@ export const UserHelp: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const helpTopics = [
     {
       title: 'Getting Started',
-      description: 'Learn the basics of using Sticky Uploader 5000',
+      description: 'Learn the basics of using Sticky Uploader',
       link: '#',
     },
     {
@@ -44,27 +44,27 @@ export const UserHelp: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               <a
                 key={index}
                 href={topic.link}
-                className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
+                className="p-4 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-700/60 transition-colors group"
               >
                 <div className="flex justify-between items-start">
-                  <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 mb-1.5">
                     {topic.title}
                   </h3>
-                  <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-yellow-500" />
+                  <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-300">{topic.description}</p>
+                <p className="text-sm text-slate-600 dark:text-zinc-300">{topic.description}</p>
               </a>
             ))}
           </div>
 
-          <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
+          <div className="mt-6 p-4 bg-slate-50 dark:bg-zinc-800 rounded-xl">
+            <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 mb-1">
               Need more help?
             </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+            <p className="text-sm text-slate-600 dark:text-zinc-300 mb-3">
               Can't find what you're looking for? Contact our support team.
             </p>
-            <button className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors">
+            <button className="px-4 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-medium transition-colors text-sm">
               Contact Support
             </button>
           </div>

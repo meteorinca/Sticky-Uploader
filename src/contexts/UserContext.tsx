@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import { users, User } from '../data/users';
+import { generateAvatar } from '../utils/avatar';
 
 interface UserContextType {
   user: User | null;
@@ -35,11 +36,12 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Allow quick dev signup with any valid email
     if (email && email.includes('@')) {
+      const name = email.split('@')[0];
       const newUser: User = {
         id: `user-${Date.now()}`,
-        name: email.split('@')[0],
+        name: name,
         email: email,
-        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(email)}`,
+        avatar: generateAvatar(name),
         preferences: {
           notifications: true,
           emailUpdates: true,

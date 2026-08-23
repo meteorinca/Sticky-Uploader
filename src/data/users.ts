@@ -1,3 +1,5 @@
+import { generateAvatar } from '../utils/avatar';
+
 export interface User {
   id: string;
   name: string;
@@ -11,14 +13,14 @@ export interface User {
   };
 }
 
-// Demo users with generic placeholder credentials for development
+// Demo users with generic credentials for development
 export const users: User[] = [
   {
     id: '1',
     name: 'Tony',
     email: 'tony@sticky.com',
     password: 'password123',
-    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=tony`,
+    avatar: generateAvatar('Tony'),
     preferences: {
       notifications: true,
       emailUpdates: true,
@@ -30,7 +32,7 @@ export const users: User[] = [
     name: 'Moe',
     email: 'moe@sticky.com',
     password: 'password123',
-    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=moe`,
+    avatar: generateAvatar('Moe'),
     preferences: {
       notifications: true,
       emailUpdates: false,
@@ -42,7 +44,7 @@ export const users: User[] = [
     name: 'Admin',
     email: 'admin@sticky.com',
     password: 'password123',
-    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=admin`,
+    avatar: generateAvatar('Admin'),
     preferences: {
       notifications: true,
       emailUpdates: true,

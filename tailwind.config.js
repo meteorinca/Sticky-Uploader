@@ -4,23 +4,29 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          '"Plus Jakarta Sans"',
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
+      },
       typography: {
         DEFAULT: {
           css: {
             maxWidth: '65ch',
             color: 'inherit',
             a: {
-              color: '#3182ce',
+              color: '#4f46e5',
               '&:hover': {
-                color: '#2c5282',
+                color: '#4338ca',
               },
             },
           },
-        },
-      },
-      colors: {
-        dark: {
-          cork: '#2d2418',
         },
       },
     },

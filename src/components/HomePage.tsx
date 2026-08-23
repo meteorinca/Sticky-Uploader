@@ -62,37 +62,37 @@ export const HomePage: React.FC = () => {
         {/* Header Hero */}
         <div className="mb-8 flex flex-wrap justify-between items-center gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold bg-gradient-to-r from-yellow-500 to-pink-500 bg-clip-text text-transparent">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Community Sticky Board
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Explore shared stickies, versioned GeminiV2 & MoeV5 articles, and visual tips
+            <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
+              Explore shared stickies, versioned articles, and visual tips
             </p>
           </div>
 
           {/* Export / Import Button */}
           <button
             onClick={() => setShowExportImport(true)}
-            className="px-4 py-2 bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 border border-yellow-500/40 text-yellow-800 dark:text-yellow-300 font-semibold rounded-2xl text-sm flex items-center gap-2 shadow-sm transition-all"
+            className="px-3.5 py-2 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold rounded-xl text-xs flex items-center gap-2 shadow-sm transition-all"
           >
-            <Download className="w-4 h-4 text-yellow-600 dark:text-yellow-400" />
-            <span>Export / Backup Data</span>
+            <Download className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
+            <span>Backup Data</span>
           </button>
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-3 mb-8">
+        <div className="flex flex-wrap gap-2.5 mb-8">
           {filters.map(({ type, label, icon: Icon }) => (
             <button
               key={type}
               onClick={() => setFilter(type)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl font-semibold text-sm transition-all shadow-sm ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-xs transition-all shadow-sm ${
                 filter === type
-                  ? 'bg-yellow-500 text-white shadow-yellow-500/30'
-                  : 'bg-white/80 dark:bg-gray-800/80 hover:bg-white text-gray-700 dark:text-gray-300'
+                  ? 'bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               {label}
             </button>
           ))}

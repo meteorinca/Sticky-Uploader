@@ -50,31 +50,31 @@ export const UserProfile: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+                <label className="block text-sm font-medium text-slate-700 dark:text-zinc-200 mb-1">
                   Name
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-yellow-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-white dark:bg-zinc-700 dark:text-white outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+                <label className="block text-sm font-medium text-slate-700 dark:text-zinc-200 mb-1">
                   Email
                 </label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-yellow-500 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-white dark:bg-zinc-700 dark:text-white outline-none"
                 />
               </div>
 
               <div className="space-y-3">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">
+                <label className="block text-sm font-medium text-slate-700 dark:text-zinc-200">
                   Preferences
                 </label>
                 <div className="flex items-center">
@@ -83,9 +83,9 @@ export const UserProfile: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     id="notifications"
                     checked={notifications}
                     onChange={(e) => setNotifications(e.target.checked)}
-                    className="rounded border-gray-300 text-yellow-500 focus:ring-yellow-500"
+                    className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                   />
-                  <label htmlFor="notifications" className="ml-2 text-gray-600 dark:text-gray-300">
+                  <label htmlFor="notifications" className="ml-2 text-sm text-slate-600 dark:text-zinc-300">
                     Enable notifications
                   </label>
                 </div>
@@ -95,26 +95,26 @@ export const UserProfile: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     id="emailUpdates"
                     checked={emailUpdates}
                     onChange={(e) => setEmailUpdates(e.target.checked)}
-                    className="rounded border-gray-300 text-yellow-500 focus:ring-yellow-500"
+                    className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                   />
-                  <label htmlFor="emailUpdates" className="ml-2 text-gray-600 dark:text-gray-300">
+                  <label htmlFor="emailUpdates" className="ml-2 text-sm text-slate-600 dark:text-zinc-300">
                     Receive email updates
                   </label>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4">
+            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-zinc-700">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                className="px-4 py-2 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-700 rounded-xl text-sm font-medium"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 flex items-center gap-2"
+                className="px-5 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-medium flex items-center gap-2 shadow-sm"
               >
                 <Save className="w-4 h-4" />
                 Save Changes

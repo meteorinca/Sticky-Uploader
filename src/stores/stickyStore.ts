@@ -3,16 +3,20 @@ import { immer } from 'zustand/middleware/immer';
 import { Sticky, StickyArticle, StickyExportData } from '../types';
 import { publicStickies as initialPublicStickies, userStickies as initialUserStickies } from '../data/mockStickies';
 import { idbStorage } from '../utils/idbStorage';
+import { generateAvatar, generateSampleIllustration } from '../utils/avatar';
 
 const IDB_PUBLIC_STICKIES_KEY = 'public_stickies_data';
 const IDB_USER_STICKIES_KEY = 'user_stickies_data';
 
-// Helper to normalize any legacy sticky to include proper articles array
+// Helper to normalize any legacy sticky to include proper articles array and sanitize external URLs
 export function normalizeSticky(raw: any, defaultAuthor?: { id: string; name: string; avatar: string }): Sticky {
-  const author = raw.author || defaultAuthor || {
-    id: '1',
-    name: 'Anonymous',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=user',
+  const rawAuthor = raw.author || defaultAuthor || { id: '1', name: 'Anonymous' };
+  const author = {
+    id: rawAuthor.id || '1',
+    name: rawAuthor.name || 'Anonymous',
+    avatar: rawAuthor.avatar && !rawAuthor.avatar.includes('dicebear')
+      ? rawAuthor.avatar
+      : generateAvatar(rawAuthor.name || 'Anonymous'),
   };
 
   let articles: StickyArticle[] = [];
@@ -53,10 +57,15 @@ export function normalizeSticky(raw: any, defaultAuthor?: { id: string; name: st
     ? raw.activeArticleId
     : articles[0]?.id;
 
+  let imageUrl = raw.imageUrl || '';
+  if (imageUrl.includes('picsum.photos')) {
+    imageUrl = generateSampleIllustration(articles[0]?.versionName || 'Sticky');
+  }
+
   return {
     id: raw.id || Math.random().toString(36).substring(2, 11),
     title: raw.title || '',
-    imageUrl: raw.imageUrl || '',
+    imageUrl: imageUrl,
     color: raw.color || 'yellow',
     createdAt: raw.createdAt instanceof Date ? raw.createdAt.toISOString() : (raw.createdAt || new Date().toISOString()),
     updatedAt: raw.updatedAt,
@@ -395,7 +404,7 @@ export const useStickyStore = create<StickyState>()(
 
       const exportPayload: StickyExportData = {
         version: '2.0.0',
-        appName: 'Sticky Uploader 5000',
+        appName: 'Sticky Uploader',
         exportedAt: new Date().toISOString(),
         stickiesCount: exportStickiesList.length,
         articlesCount: totalArticles,
